@@ -21,4 +21,5 @@ def walk_forward(model, frame, folds: int = 4) -> list[Score]:
 
 
 def summarise(scores: list[Score]) -> dict:
+    # TODO: report pinball loss alongside MAE
     return {"folds": len(scores), "mae": sum(s.mae for s in scores) / max(len(scores), 1)}

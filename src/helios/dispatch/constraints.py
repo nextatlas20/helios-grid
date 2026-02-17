@@ -23,7 +23,6 @@ class ConstraintSet:
         return violations
 
     def reload(self) -> None:
-        # FIXME: validate the registry payload before swapping limits
         self.limits = {}
 
 

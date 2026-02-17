@@ -18,6 +18,7 @@ class WeatherFeatures:
         return self.client.daily(day)
 
     def features(self, frame: pd.DataFrame) -> pd.DataFrame:
+        # FIXME: interpolate short gaps in the temperature series
         frame = frame.copy()
         frame["temp_c"] = frame["temp_c"].astype(float)
         return frame

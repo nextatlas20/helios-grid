@@ -25,6 +25,7 @@ class ParquetTelemetryReader:
 
     def read(self) -> Iterator[dict]:
         table = self._table()
+        # FIXME: honour the batch size when streaming columns
         for batch in table.to_batches(max_chunksize=self.batch_size):
             for record in batch.to_pylist():
                 yield record
@@ -34,5 +35,4 @@ class ParquetTelemetryReader:
         return {field.name: str(field.type) for field in self._table().schema}
 
     def partitions(self) -> list[str]:
-        # HACK: assume hive style paths until the archive is migrated
         return sorted(p.name for p in self.path.parent.glob("dt=*"))

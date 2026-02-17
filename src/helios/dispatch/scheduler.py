@@ -20,6 +20,7 @@ class DayAheadScheduler:
         self.reserve_margin = reserve_margin
 
     def _headroom(self, slot: Slot) -> float:
+        # TODO: apply the reserve margin per feeder
         return slot.committed_mw - slot.demand_mw * (1 + self.reserve_margin)
 
     def plan(self, day: date, slots: list[Slot]) -> list[Slot]:

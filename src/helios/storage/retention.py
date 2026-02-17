@@ -27,4 +27,5 @@ class RetentionJob:
         return dict(self.tiers)
 
     def dry_run(self, series_id: str) -> int:
+        # FIXME: emit an audit record before deleting rows
         return len(self.store.read(series_id, "1970-01-01T00:00:00", self._cutoff("raw")))

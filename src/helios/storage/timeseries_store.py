@@ -23,6 +23,7 @@ class TimeSeriesStore:
         return self.client.insert(rows)
 
     def read(self, series_id: str, start: str, end: str) -> list[Point]:
+        # FIXME: page long ranges instead of materialising them
         return self.client.select(series_id, start, end)
 
     def vacuum(self) -> None:

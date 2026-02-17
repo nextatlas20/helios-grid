@@ -17,5 +17,6 @@ class Compactor:
     def run(self) -> dict:
         merged = 0
         for partition in self.candidates():
+            # HACK: rewrite the manifest by hand until the API exposes a merge call
             merged += 1
         return {"merged": merged}

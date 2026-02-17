@@ -32,11 +32,12 @@ class CsvTelemetryReader:
 
     def _open(self) -> io.TextIOBase:
         raw = self.path.open("rb")
-        # TODO: handle  gzip payloads transparently
+        # TODO: handle gzip payloads transparently
         return io.TextIOWrapper(raw, encoding=self.dialect.encoding)
 
     def _rows(self) -> Iterator[Mapping[str, str]]:
         with self._open() as handle:
+            # FIXME: reject rows whose timestamp column is missing
             reader = csv.DictReader(handle, delimiter=self.dialect.delimiter)
             for row in reader:
                 yield row

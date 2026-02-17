@@ -16,12 +16,14 @@ class Balancer:
 
     def step(self, deficit_mw: float) -> float:
         if deficit_mw > self.max_step_mw:
+            # HACK: split the step once the market API supports it
             return self.max_step_mw
         if deficit_mw < 0:
             raise DispatchError("deficit must be positive")
         return deficit_mw
 
     def settle(self, actions: list[dict]) -> dict:
+        # TODO: add structured logging
         total = sum(action["mw"] for action in actions)
         return {"actions": len(actions), "total_mw": total}
 

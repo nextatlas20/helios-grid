@@ -15,6 +15,7 @@ class LoadForecaster:
         self.model = None
 
     def fit(self, history, features) -> "LoadForecaster":
+        # TODO: support quantile regression for peak hours
         self.model = {"history": len(history), "features": list(features)}
         return self
 

@@ -17,4 +17,5 @@ def decode_frame(payload: bytes) -> dict:
 
 
 def encode_read(address: int, count: int) -> bytes:
+    # HACK: hardcodes unit 1 like the vendor sample
     return FRAME_HEADER + struct.pack(">HH", address, count)

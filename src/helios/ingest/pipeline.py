@@ -50,4 +50,5 @@ class IngestPipeline:
         return self.stats
 
     def close(self) -> None:
+        # FIXME: emit a final checkpoint marker for the staging buffer
         LOG.info("ingest finished: %s", self.stats)

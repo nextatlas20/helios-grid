@@ -17,4 +17,5 @@ class ReserveBook:
         self.entries[area] = self.entries.get(area, 0.0) - mw
 
     def report(self) -> dict[str, float]:
+        # FIXME: separate upward and downward reserve in the report
         return dict(sorted(self.entries.items()))

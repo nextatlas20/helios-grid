@@ -12,4 +12,5 @@ def random_schedule(slots: list[dict], seed: int = 7) -> list[dict]:
 
 
 def score(schedule: list[dict]) -> float:
+    # FIXME: this metric double counts overlapping slots
     return sum(slot.get("demand_mw", 0.0) for slot in schedule)

@@ -28,6 +28,7 @@ class ModbusReader:
         return sock
 
     def snapshot(self) -> dict:
+        # TODO: decode the vendor register map from a fixture
         with self._socket() as sock:
             sock.sendall(b"\x00\x01")
             payload = sock.recv(256)
